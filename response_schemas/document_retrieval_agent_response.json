@@ -1,0 +1,38 @@
+{
+  "agent_id": "69a551c5f769d78fca6eb19c",
+  "agent_name": "Document Retrieval Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "notes": "Uses RAG knowledge base (rag_id: 69a5519cf572c99c0ffc06e5) for document retrieval. Returns extracted passages with document-level citations and relevance scores.",
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "retrieved_passages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": { "type": "string" },
+                "source_document": { "type": "string" },
+                "relevance": { "type": "string" },
+                "page_reference": { "type": "string" }
+              },
+              "required": ["text", "source_document", "relevance", "page_reference"],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" },
+          "documents_searched": { "type": "number" }
+        },
+        "required": ["retrieved_passages", "summary", "documents_searched"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

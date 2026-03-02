@@ -1,0 +1,66 @@
+{
+  "agent_id": "69a551c51d8d00f520b68c4c",
+  "agent_name": "Report Writer Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "notes": "Synthesizes research findings into structured IBD reports with inline citations, cautious language, and compliance governance. Supports Company Profile, Industry Overview, and Research Summary templates.",
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "report_title": { "type": "string" },
+          "report_type": { "type": "string" },
+          "entity": { "type": "string" },
+          "date_generated": { "type": "string" },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "heading": { "type": "string" },
+                "content": { "type": "string" },
+                "citations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "number" },
+                      "source": { "type": "string" },
+                      "url": { "type": "string" }
+                    },
+                    "required": ["id", "source", "url"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["heading", "content", "citations"],
+              "additionalProperties": false
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "number" },
+                "title": { "type": "string" },
+                "url": { "type": "string" },
+                "type": { "type": "string" }
+              },
+              "required": ["id", "title", "url", "type"],
+              "additionalProperties": false
+            }
+          },
+          "disclaimers": { "type": "string" }
+        },
+        "required": ["report_title", "report_type", "entity", "date_generated", "sections", "sources", "disclaimers"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "workflow": {
+    "name": "IBD Research Report Generator",
+    "description": "Multi-agent system for generating investment banking research reports with web research, document retrieval, report writing, and export capabilities.",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "report_orchestrator",
+        "type": "Agent",
+        "label": "Report Orchestrator",
+        "nodeCategory": "agent",
+        "agent_id": "69a551e3cbef6f6e657b7eaa",
+        "agent_name": "Report Orchestrator",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_manager": true,
+        "managed_agents": [
+          "69a551c5f41c3f4d3b56f0c7",
+          "69a551c5f769d78fca6eb19c",
+          "69a551c51d8d00f520b68c4c"
+        ]
+      },
+      {
+        "id": "web_research_agent",
+        "type": "Agent",
+        "label": "Web Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a551c5f41c3f4d3b56f0c7",
+        "agent_name": "Web Research Agent",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true,
+        "parent_agent": "69a551e3cbef6f6e657b7eaa"
+      },
+      {
+        "id": "document_retrieval_agent",
+        "type": "Agent",
+        "label": "Document Retrieval Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a551c5f769d78fca6eb19c",
+        "agent_name": "Document Retrieval Agent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true,
+        "parent_agent": "69a551e3cbef6f6e657b7eaa",
+        "has_knowledge_base": true,
+        "rag_id": "69a5519cf572c99c0ffc06e5",
+        "rag_name": "ibdresearchdocuments3cpb"
+      },
+      {
+        "id": "report_writer_agent",
+        "type": "Agent",
+        "label": "Report Writer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a551c51d8d00f520b68c4c",
+        "agent_name": "Report Writer Agent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "is_sub_agent": true,
+        "parent_agent": "69a551e3cbef6f6e657b7eaa"
+      },
+      {
+        "id": "report_export_agent",
+        "type": "Agent",
+        "label": "Report Export Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a551e44d5ec7939f23f6be",
+        "agent_name": "Report Export Agent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "file_output": true
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Report Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "report_orchestrator"
+      },
+      {
+        "source": "report_orchestrator",
+        "target": "web_research_agent"
+      },
+      {
+        "source": "report_orchestrator",
+        "target": "document_retrieval_agent"
+      },
+      {
+        "source": "report_orchestrator",
+        "target": "report_writer_agent"
+      },
+      {
+        "source": "report_orchestrator",
+        "target": "report_export_agent"
+      },
+      {
+        "source": "report_export_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

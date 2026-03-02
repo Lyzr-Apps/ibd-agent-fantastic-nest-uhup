@@ -1,0 +1,25 @@
+{
+  "agent_id": "69a551e44d5ec7939f23f6be",
+  "agent_name": "Report Export Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "notes": "File output agent (file_output: true) that generates downloadable PDF/DOCX documents. The has_module_outputs flag indicates that the response includes artifact_files with download URLs in addition to the JSON response.",
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "status": { "type": "string" },
+          "format": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["status", "format", "message"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

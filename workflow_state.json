@@ -1,0 +1,86 @@
+{
+  "project": "IBD Research Report Generator",
+  "created_at": "2026-03-02",
+  "status": "complete",
+  "agents": {
+    "report_orchestrator": {
+      "agent_id": "69a551e3cbef6f6e657b7eaa",
+      "name": "Report Orchestrator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69a551c5f41c3f4d3b56f0c7",
+        "69a551c5f769d78fca6eb19c",
+        "69a551c51d8d00f520b68c4c"
+      ],
+      "file_output": false
+    },
+    "web_research_agent": {
+      "agent_id": "69a551c5f41c3f4d3b56f0c7",
+      "name": "Web Research Agent",
+      "type": "sub_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent_agent_id": "69a551e3cbef6f6e657b7eaa",
+      "file_output": false
+    },
+    "document_retrieval_agent": {
+      "agent_id": "69a551c5f769d78fca6eb19c",
+      "name": "Document Retrieval Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "parent_agent_id": "69a551e3cbef6f6e657b7eaa",
+      "has_knowledge_base": true,
+      "rag_id": "69a5519cf572c99c0ffc06e5",
+      "rag_name": "ibdresearchdocuments3cpb",
+      "file_output": false
+    },
+    "report_writer_agent": {
+      "agent_id": "69a551c51d8d00f520b68c4c",
+      "name": "Report Writer Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "parent_agent_id": "69a551e3cbef6f6e657b7eaa",
+      "file_output": false
+    },
+    "report_export_agent": {
+      "agent_id": "69a551e44d5ec7939f23f6be",
+      "name": "Report Export Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": true
+    }
+  },
+  "knowledge_bases": {
+    "ibd_research_documents": {
+      "rag_id": "69a5519cf572c99c0ffc06e5",
+      "rag_name": "ibdresearchdocuments3cpb",
+      "description": "Knowledge base for user-uploaded PDFs including proprietary research, filings, and industry documents for IBD research report generation",
+      "linked_agent_id": "69a551c5f769d78fca6eb19c"
+    }
+  },
+  "agent_ids": [
+    "69a551e3cbef6f6e657b7eaa",
+    "69a551c5f41c3f4d3b56f0c7",
+    "69a551c5f769d78fca6eb19c",
+    "69a551c51d8d00f520b68c4c",
+    "69a551e44d5ec7939f23f6be"
+  ],
+  "rag_ids": [
+    "69a5519cf572c99c0ffc06e5"
+  ]
+}

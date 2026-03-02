@@ -1,0 +1,60 @@
+{
+  "agent_id": "69a551c5f41c3f4d3b56f0c7",
+  "agent_name": "Web Research Agent",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "notes": "Uses Perplexity sonar-pro model with built-in web search. No external tools needed. Returns structured research findings with source URLs and confidence levels.",
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": { "type": "string" },
+                      "source_url": { "type": "string" },
+                      "confidence": { "type": "string" }
+                    },
+                    "required": ["text", "source_url", "confidence"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["title", "findings"],
+              "additionalProperties": false
+            }
+          },
+          "summary": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": { "type": "string" },
+                "title": { "type": "string" },
+                "type": { "type": "string" }
+              },
+              "required": ["url", "title", "type"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["sections", "summary", "sources"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
